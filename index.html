@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Préstamos</title>
+
+    <!-- CSS global -->
+    <link rel="stylesheet" href="styles.css" />
+    <!-- CSS de componentes globales -->
+    <link rel="stylesheet" href="components/sidebar/sidebar.css" />
+    <link rel="stylesheet" href="components/topbar/topbar.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="assets/icono.ico" />
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!--
+    app.js se carga como módulo ES.
+    type="module" implica:
+      - defer automático (espera al DOM)
+      - scope propio (no contamina window)
+      - permite import/export entre archivos
+  -->
+    <script src="app.js" type="module"></script>
+</head>
+
+<body>
+
+    <div id="app">
+
+        <!-- ── Pantalla de carga inicial ──────────────────────── -->
+        <div id="app-loading-screen" role="status" aria-live="polite">
+            <p>Cargando...</p>
+        </div>
+
+        <!-- ── Layout principal (sidebar + topbar + outlet) ───── -->
+        <!--
+      app.js lo revela tras cargar los componentes.
+      hidden evita el flash de contenido vacío antes de que
+      el router inyecte la primera vista.
+    -->
+        <div id="app-layout" hidden>
+
+            <!-- Sidebar: components/sidebar.html se inyecta aquí -->
+            <div id="sidebar-placeholder"></div>
+
+            <div id="main-column">
+
+                <!-- Topbar: components/topbar.html se inyecta aquí -->
+                <div id="topbar-placeholder"></div>
+
+                <!--
+          view-outlet: el Router inyecta aquí el HTML
+          de cada vista al navegar.
+        -->
+                <main id="view-outlet" role="main" aria-live="polite">
+                    <!-- contenido dinámico -->
+                </main>
+
+                <!--
+          Toast container: Toast.show() inserta notificaciones aquí.
+          Posicionado con CSS (fixed, esquina inferior derecha).
+        -->
+                <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+            </div>
+
+        </div>
+        <!-- /app-layout -->
+
+    </div>
+    <!-- /app -->
+
+</body>
+
+</html>

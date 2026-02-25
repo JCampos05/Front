@@ -1,0 +1,76 @@
+<div id="page-dashboard">
+
+    <!-- ── TARJETAS DE RESUMEN ──────────────────────────────── -->
+    <section class="summary-cards" aria-label="Resumen del sistema">
+
+        <article class="card card-stat" id="card-prestamos-activos">
+            <h3>Préstamos Activos</h3>
+            <p class="stat-number" id="stat-prestamos-activos">—</p>
+            <a href="#/bitacora?estado=activo">Ver todos</a>
+        </article>
+
+        <article class="card card-stat" id="card-prestamos-vencidos">
+            <h3>Préstamos Vencidos</h3>
+            <p class="stat-number" id="stat-prestamos-vencidos">—</p>
+            <a href="#/bitacora?estado=vencido">Ver todos</a>
+        </article>
+
+        <article class="card card-stat" id="card-equipos-disponibles">
+            <h3>Equipos Disponibles</h3>
+            <p class="stat-number" id="stat-equipos-disponibles">—</p>
+            <a href="#/equipos?estado=disponible">Ver catálogo</a>
+        </article>
+
+        <article class="card card-stat" id="card-equipos-prestados">
+            <h3>Equipos Prestados</h3>
+            <p class="stat-number" id="stat-equipos-prestados">—</p>
+            <a href="#/equipos?estado=prestado">Ver lista</a>
+        </article>
+
+    </section>
+
+    <!-- ── PRÉSTAMOS RECIENTES ──────────────────────────────── -->
+    <section class="dashboard-section" id="section-prestamos-recientes">
+        <header class="section-header">
+            <h3>Préstamos Recientes</h3>
+            <a href="#/bitacora">Ver bitácora completa</a>
+        </header>
+
+        <div class="table-wrapper" role="region" tabindex="0">
+            <table id="tabla-prestamos-recientes">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Solicitante</th>
+                        <th scope="col">Carrera</th>
+                        <th scope="col">Equipo</th>
+                        <th scope="col">Fecha Préstamo</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-prestamos-recientes">
+                    <tr id="row-loading-state">
+                        <td colspan="7">Cargando...</td>
+                    </tr>
+                    <tr id="row-empty-state" hidden>
+                        <td colspan="7">No hay préstamos recientes.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ── ACCESO RÁPIDO ────────────────────────────────────── -->
+    <section class="dashboard-section" id="section-acceso-rapido">
+        <header class="section-header">
+            <h3>Acceso Rápido</h3>
+        </header>
+        <div class="quick-actions">
+            <a href="#/prestamo/nuevo" class="quick-action-btn">+ Nuevo Préstamo</a>
+            <a href="#/bitacora" class="quick-action-btn">Ver Bitácora</a>
+            <a href="#/horario-entrega" class="quick-action-btn">Horario de Entrega</a>
+        </div>
+    </section>
+
+</div>

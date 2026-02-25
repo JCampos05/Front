@@ -1,0 +1,178 @@
+<div id="page-prestamo-form">
+
+    <header class="page-header">
+        <h2 id="form-page-title">Nuevo Préstamo</h2>
+        <a href="#/bitacora" class="btn btn-secondary">&#8592; Volver</a>
+    </header>
+
+    <form id="form-prestamo" novalidate data-mode="nuevo">
+
+        <!-- ── SECCIÓN A: DATOS DEL SOLICITANTE ──────────────── -->
+        <section class="form-section" id="seccion-solicitante">
+            <h3>Datos del Solicitante</h3>
+
+            <div class="form-group form-group-full">
+                <label for="buscar-usuario">Buscar usuario registrado</label>
+                <input type="search" id="buscar-usuario" name="buscar_usuario"
+                    placeholder="Nombre, No. Control o No. Empleado..." autocomplete="off" />
+                <ul id="autocomplete-usuarios" role="listbox" hidden></ul>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="solicitante-nombre">Nombre(s)</label>
+                    <input type="text" id="solicitante-nombre" name="nombre" required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="solicitante-apellidos">Apellidos</label>
+                    <input type="text" id="solicitante-apellidos" name="apellidos" required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <fieldset id="fieldset-rol">
+                        <legend>Rol</legend>
+                        <label><input type="radio" name="tipo" value="alumno" required /> Alumno (A)</label>
+                        <label><input type="radio" name="tipo" value="profesor" /> Profesor (P)</label>
+                    </fieldset>
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-group" id="group-no-control">
+                    <label for="solicitante-no-control">No. Control</label>
+                    <input type="text" id="solicitante-no-control" name="no_control" />
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-group" id="group-no-empleado" hidden>
+                    <label for="solicitante-no-empleado">No. Empleado</label>
+                    <input type="text" id="solicitante-no-empleado" name="num_empleado" />
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <fieldset id="fieldset-carrera">
+                        <legend>Carrera</legend>
+                        <div id="carrera-options-container">
+                            <!-- JS: cargado desde API. Fallback estático: -->
+                            <label><input type="radio" name="carrera_id" value="1" /> C</label>
+                            <label><input type="radio" name="carrera_id" value="2" /> G</label>
+                            <label><input type="radio" name="carrera_id" value="3" /> S</label>
+                            <label><input type="radio" name="carrera_id" value="4" /> IP</label>
+                            <label><input type="radio" name="carrera_id" value="5" /> IN</label>
+                        </div>
+                    </fieldset>
+                    <span class="field-error" role="alert"></span>
+                </div>
+
+                <div class="form-group" id="group-grupo">
+                    <label for="solicitante-grupo">Grupo</label>
+                    <input type="text" id="solicitante-grupo" name="grupo" placeholder="Ej: 3A" />
+                    <span class="field-error" role="alert"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN B: DATOS DEL PRÉSTAMO ─────────────────── -->
+        <section class="form-section" id="seccion-prestamo">
+            <h3>Datos del Préstamo</h3>
+
+            <div class="form-group form-group-full">
+                <label for="equipo-selector">Equipo a prestar</label>
+                <select id="equipo-selector" name="equipo_id" required>
+                    <option value="" disabled selected>Selecciona un equipo disponible...</option>
+                    <!-- JS: cargado desde API -->
+                </select>
+                <span class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="prestamo-fecha">Fecha de préstamo</label>
+                    <input type="date" id="prestamo-fecha" name="fecha_prestamo" required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="prestamo-hora">Hora de préstamo</label>
+                    <input type="time" id="prestamo-hora" name="hora_prestamo" required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label for="prestamo-observaciones">Observaciones</label>
+                <textarea id="prestamo-observaciones" name="observaciones" rows="3"
+                    placeholder="Condición del equipo, notas adicionales..."></textarea>
+            </div>
+
+            <div class="form-group form-group-full" id="firma-prestamo-wrapper">
+                <label>Firma del solicitante (préstamo)</label>
+                <canvas id="canvas-firma-prestamo" width="400" height="150" role="img"
+                    aria-label="Área de firma"></canvas>
+                <input type="hidden" id="firma-prestamo-data" name="firma_prestamo" />
+                <div class="firma-actions">
+                    <button type="button" id="btn-limpiar-firma-prestamo">Limpiar firma</button>
+                </div>
+                <span class="field-error" role="alert"></span>
+            </div>
+        </section>
+
+        <!-- ── SECCIÓN C: DATOS DE ENTREGA (solo modo entrega) ── -->
+        <section class="form-section" id="seccion-entrega" hidden>
+            <h3>Registrar Entrega</h3>
+
+            <div class="prestamo-info-readonly" id="prestamo-info-referencia">
+                <p>Equipo: <strong id="entrega-equipo-nombre"></strong></p>
+                <p>Préstamo: <strong id="entrega-fecha-prestamo"></strong></p>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="entrega-fecha">Fecha de entrega</label>
+                    <input type="date" id="entrega-fecha" name="fecha_entrega" />
+                    <span class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="entrega-hora">Hora de entrega</label>
+                    <input type="time" id="entrega-hora" name="hora_entrega" />
+                    <span class="field-error" role="alert"></span>
+                </div>
+            </div>
+
+            <div class="form-group form-group-full">
+                <label for="entrega-observaciones">Observaciones de entrega</label>
+                <textarea id="entrega-observaciones" name="observaciones_entrega" rows="3"></textarea>
+            </div>
+
+            <div class="form-group form-group-full" id="firma-entrega-wrapper">
+                <label>Firma del solicitante (entrega)</label>
+                <canvas id="canvas-firma-entrega" width="400" height="150" role="img"
+                    aria-label="Área de firma de entrega"></canvas>
+                <input type="hidden" id="firma-entrega-data" name="firma_entrega" />
+                <div class="firma-actions">
+                    <button type="button" id="btn-limpiar-firma-entrega">Limpiar firma</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ACCIONES ──────────────────────────────────────── -->
+        <div class="form-actions">
+            <a href="#/bitacora" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-primary" id="btn-submit-prestamo">
+                Registrar Préstamo
+            </button>
+        </div>
+
+        <div id="form-msg" class="alert" role="alert" aria-live="polite" hidden></div>
+        <input type="hidden" name="prestamo_id" id="input-prestamo-id" value="" />
+
+    </form>
+
+</div>

@@ -1,0 +1,93 @@
+<div id="page-horario-entrega">
+
+    <header class="page-header">
+        <h2>Horario de Entrega</h2>
+        <button type="button" id="btn-imprimir-horario">Imprimir / PDF</button>
+    </header>
+
+    <!-- ── FILTROS ───────────────────────────────────────────── -->
+    <section class="filtros-wrapper" aria-label="Selección de fecha">
+        <form id="form-filtro-horario" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="horario-fecha">Ver entregas del día</label>
+                    <input type="date" id="horario-fecha" name="fecha" />
+                </div>
+                <div class="form-group">
+                    <label for="horario-estado">Estado</label>
+                    <select id="horario-estado" name="estado">
+                        <option value="activo" selected>Pendientes de entrega</option>
+                        <option value="entregado">Entregados</option>
+                        <option value="vencido">Vencidos</option>
+                        <option value="">Todos</option>
+                    </select>
+                </div>
+                <div class="form-group form-group-align-end">
+                    <button type="submit">Consultar</button>
+                </div>
+            </div>
+        </form>
+    </section>
+
+    <!-- ── RESUMEN DEL DÍA ───────────────────────────────────── -->
+    <section class="summary-cards" id="horario-summary" aria-label="Resumen del día">
+        <article class="card card-stat">
+            <h3>Pendientes hoy</h3>
+            <p class="stat-number" id="stat-pendientes-hoy">—</p>
+        </article>
+        <article class="card card-stat">
+            <h3>Entregados hoy</h3>
+            <p class="stat-number" id="stat-entregados-hoy">—</p>
+        </article>
+        <article class="card card-stat card-alert">
+            <h3>Vencidos</h3>
+            <p class="stat-number" id="stat-vencidos-hoy">—</p>
+        </article>
+    </section>
+
+    <!-- ── TABLA ─────────────────────────────────────────────── -->
+    <section class="tabla-wrapper" aria-label="Entregas programadas">
+        <h3>Entregas Programadas</h3>
+
+        <div class="table-scroll" role="region" tabindex="0">
+            <table id="tabla-horario-entrega">
+                <thead>
+                    <tr>
+                        <th scope="col">Hora Límite</th>
+                        <th scope="col">Solicitante</th>
+                        <th scope="col">Carrera / Grupo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col">Equipo</th>
+                        <th scope="col">Fecha Préstamo</th>
+                        <th scope="col">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-horario-entrega">
+                    <tr id="row-horario-loading">
+                        <td colspan="8">Cargando...</td>
+                    </tr>
+                    <tr id="row-horario-empty" hidden>
+                        <td colspan="8">No hay entregas para la fecha seleccionada.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="pagination" id="pagination-horario" aria-label="Paginación">
+            <button type="button" id="btn-horario-anterior" disabled>Anterior</button>
+            <span id="horario-pag-info"></span>
+            <button type="button" id="btn-horario-siguiente">Siguiente</button>
+        </nav>
+    </section>
+
+    <!-- ── VISTA AGRUPADA POR HORA ──────────────────────────── -->
+    <section class="horario-agrupado" id="horario-por-hora" aria-label="Por hora">
+        <h3>Vista por Hora</h3>
+        <div id="contenedor-horario-agrupado">
+            <p id="horario-agrupado-empty" hidden>No hay entregas para mostrar.</p>
+            <!-- JS: genera bloques por franja horaria -->
+        </div>
+    </section>
+
+</div>

@@ -1,0 +1,10 @@
+/* ================================================================
+   views/bitacora/bitacora.css
+   Estilos exclusivos de la vista Bitácora.
+   ================================================================ */
+
+#page-bitacora {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}

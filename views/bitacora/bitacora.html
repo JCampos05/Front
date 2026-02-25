@@ -1,0 +1,112 @@
+<div id="page-bitacora">
+
+    <header class="page-header">
+        <h2>Bitácora de Préstamos</h2>
+        <a href="#/prestamo/nuevo" class="btn btn-primary">+ Nuevo Préstamo</a>
+    </header>
+
+    <!-- ── FILTROS ───────────────────────────────────────────── -->
+    <section class="filtros-wrapper" aria-label="Filtros de búsqueda">
+        <form id="form-filtros-bitacora" novalidate>
+            <div class="filtros-grid">
+
+                <div class="form-group">
+                    <label for="filtro-busqueda">Buscar</label>
+                    <input type="search" id="filtro-busqueda" name="q" placeholder="Nombre, No. Control, equipo..." />
+                </div>
+
+                <div class="form-group">
+                    <label for="filtro-estado">Estado</label>
+                    <select id="filtro-estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="activo">Activo</option>
+                        <option value="entregado">Entregado</option>
+                        <option value="vencido">Vencido</option>
+                        <option value="perdido">Perdido</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filtro-carrera">Carrera</label>
+                    <select id="filtro-carrera" name="carrera_id">
+                        <option value="">Todas</option>
+                        <!-- JS: cargado dinámicamente -->
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="filtro-fecha-desde">Fecha desde</label>
+                    <input type="date" id="filtro-fecha-desde" name="fecha_desde" />
+                </div>
+
+                <div class="form-group">
+                    <label for="filtro-fecha-hasta">Fecha hasta</label>
+                    <input type="date" id="filtro-fecha-hasta" name="fecha_hasta" />
+                </div>
+
+            </div>
+            <div class="filtros-actions">
+                <button type="submit" id="btn-filtrar">Filtrar</button>
+                <button type="reset" id="btn-limpiar-filtros">Limpiar</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- ── TABLA ─────────────────────────────────────────────── -->
+    <section class="tabla-wrapper" aria-label="Listado de préstamos">
+
+        <div class="tabla-meta">
+            <span id="contador-resultados"></span>
+            <button id="btn-exportar-csv" type="button">Exportar CSV</button>
+        </div>
+
+        <div class="table-scroll" role="region" tabindex="0">
+            <table id="tabla-bitacora">
+                <thead>
+                    <tr>
+                        <th scope="col" data-sort="id">#</th>
+                        <th scope="col" data-sort="solicitante">Nombre</th>
+                        <th scope="col" data-sort="carrera">Carrera</th>
+                        <th scope="col">Grupo</th>
+                        <th scope="col">Rol</th>
+                        <th scope="col" data-sort="equipo">Equipo</th>
+                        <th scope="col" data-sort="fecha_prestamo">Hr. Préstamo</th>
+                        <th scope="col" data-sort="fecha_entrega">Hr. Entrega</th>
+                        <th scope="col" data-sort="estado">Estado</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-bitacora">
+                    <tr id="row-bitacora-loading">
+                        <td colspan="10">Cargando registros...</td>
+                    </tr>
+                    <tr id="row-bitacora-empty" hidden>
+                        <td colspan="10">No se encontraron registros.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <nav class="pagination" id="pagination-bitacora" aria-label="Paginación">
+            <button type="button" id="btn-pag-anterior" disabled>Anterior</button>
+            <span id="pag-info"></span>
+            <button type="button" id="btn-pag-siguiente">Siguiente</button>
+        </nav>
+
+    </section>
+
+    <dialog id="modal-confirmar-entrega" aria-labelledby="modal-entrega-title">
+        <article>
+            <header>
+                <h3 id="modal-entrega-title">Registrar Entrega</h3>
+                <button type="button" class="btn-close-modal" aria-label="Cerrar">&#10005;</button>
+            </header>
+            <p>¿Confirmas la entrega del equipo <strong id="modal-nombre-equipo"></strong>?</p>
+            <footer>
+                <button type="button" id="btn-modal-cancelar">Cancelar</button>
+                <button type="button" id="btn-modal-confirmar" data-prestamo-id="">Confirmar Entrega</button>
+            </footer>
+        </article>
+    </dialog>
+
+</div>

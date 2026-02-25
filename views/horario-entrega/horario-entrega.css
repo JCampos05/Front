@@ -1,0 +1,61 @@
+/* ================================================================
+   views/horario-entrega/horario-entrega.css
+   Estilos exclusivos de la vista Horario de Entrega.
+   ================================================================ */
+
+#page-horario-entrega {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Agrupado por hora */
+.horario-agrupado {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.horario-agrupado h3 {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semi);
+    color: var(--color-text);
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hora-grupo {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.hora-grupo:last-child {
+    border-bottom: none;
+}
+
+.hora-grupo h4 {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semi);
+    color: var(--color-white);
+    background: var(--color-teal-slate);
+    font-family: var(--font-mono);
+}
+
+.hora-grupo ul {
+    padding: var(--space-2) 0;
+}
+
+.hora-grupo li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-6);
+    font-size: var(--text-sm);
+    transition: background var(--transition-fast);
+}
+
+.hora-grupo li:hover {
+    background: rgba(5, 60, 114, 0.03);
+}

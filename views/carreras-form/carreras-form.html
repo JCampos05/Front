@@ -1,0 +1,84 @@
+<div id="page-carreras">
+
+    <header class="page-header">
+        <h2>Gestión de Carreras</h2>
+        <button type="button" id="btn-nueva-carrera" class="btn btn-primary">
+            + Nueva Carrera
+        </button>
+    </header>
+
+    <!-- ── TABLA ─────────────────────────────────────────────── -->
+    <section class="tabla-wrapper" aria-label="Listado de carreras">
+        <div class="table-scroll" role="region" tabindex="0">
+            <table id="tabla-carreras">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">Clave</th>
+                        <th scope="col">Nombre completo</th>
+                        <th scope="col">Alumnos activos</th>
+                        <th scope="col">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-carreras">
+                    <tr id="row-carreras-loading">
+                        <td colspan="5">Cargando...</td>
+                    </tr>
+                    <tr id="row-carreras-empty" hidden>
+                        <td colspan="5">No hay carreras registradas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ── FORMULARIO INLINE (crear / editar) ────────────────── -->
+    <section class="form-section form-inline-panel" id="panel-form-carrera" aria-label="Formulario de carrera" hidden>
+        <h3 id="form-carrera-title">Nueva Carrera</h3>
+
+        <form id="form-carrera" novalidate>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="carrera-clave">Clave</label>
+                    <input type="text" id="carrera-clave" name="clave" placeholder="Ej: S, IP, IN" maxlength="5"
+                        required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="carrera-nombre">Nombre completo</label>
+                    <input type="text" id="carrera-nombre" name="nombre" placeholder="Ej: Ingeniería en Sistemas"
+                        required />
+                    <span class="field-error" role="alert"></span>
+                </div>
+            </div>
+
+            <div id="form-carrera-msg" class="alert" role="alert" aria-live="polite" hidden></div>
+
+            <div class="form-actions">
+                <button type="button" id="btn-cancelar-carrera" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" id="btn-guardar-carrera" class="btn btn-primary">Guardar</button>
+            </div>
+
+            <input type="hidden" id="carrera-id" name="id" value="" />
+        </form>
+    </section>
+
+    <!-- MODAL CONFIRMAR ELIMINACIÓN -->
+    <dialog id="modal-eliminar-carrera" aria-labelledby="modal-eliminar-title">
+        <article>
+            <header>
+                <h3 id="modal-eliminar-title">Eliminar Carrera</h3>
+                <button type="button" class="btn-close-modal" aria-label="Cerrar">&#10005;</button>
+            </header>
+            <p>¿Estás seguro de eliminar <strong id="modal-carrera-nombre"></strong>? Esta acción no se puede deshacer.
+            </p>
+            <div id="modal-eliminar-warning" class="alert alert-warning" hidden></div>
+            <footer>
+                <button type="button" id="btn-modal-cancelar-eliminar">Cancelar</button>
+                <button type="button" id="btn-modal-confirmar-eliminar" data-carrera-id=""
+                    class="btn btn-danger">Eliminar</button>
+            </footer>
+        </article>
+    </dialog>
+
+</div>

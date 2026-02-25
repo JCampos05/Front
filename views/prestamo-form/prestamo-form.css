@@ -1,0 +1,31 @@
+/* ================================================================
+   views/prestamo-form/prestamo-form.css
+   Estilos exclusivos del formulario de Préstamo / Entrega.
+   ================================================================ */
+
+#page-prestamo-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Info readonly (resumen del préstamo al registrar entrega) */
+.prestamo-info-readonly {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    margin-bottom: var(--space-5);
+    display: flex;
+    gap: var(--space-6);
+    font-size: var(--text-sm);
+    flex-wrap: wrap;
+}
+
+.prestamo-info-readonly p {
+    color: var(--color-text-muted);
+}
+
+.prestamo-info-readonly strong {
+    color: var(--color-text);
+}
