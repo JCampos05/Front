@@ -18,13 +18,6 @@
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!--
-    app.js se carga como módulo ES.
-    type="module" implica:
-      - defer automático (espera al DOM)
-      - scope propio (no contamina window)
-      - permite import/export entre archivos
-  -->
     <script src="app.js" type="module"></script>
 </head>
 
@@ -36,13 +29,6 @@
         <div id="app-loading-screen" role="status" aria-live="polite">
             <p>Cargando...</p>
         </div>
-
-        <!-- ── Layout principal (sidebar + topbar + outlet) ───── -->
-        <!--
-      app.js lo revela tras cargar los componentes.
-      hidden evita el flash de contenido vacío antes de que
-      el router inyecte la primera vista.
-    -->
         <div id="app-layout" hidden>
 
             <!-- Sidebar: components/sidebar.html se inyecta aquí -->
@@ -53,27 +39,21 @@
                 <!-- Topbar: components/topbar.html se inyecta aquí -->
                 <div id="topbar-placeholder"></div>
 
-                <!--
-          view-outlet: el Router inyecta aquí el HTML
-          de cada vista al navegar.
-        -->
                 <main id="view-outlet" role="main" aria-live="polite">
                     <!-- contenido dinámico -->
                 </main>
 
                 <!--
-          Toast container: Toast.show() inserta notificaciones aquí.
-          Posicionado con CSS (fixed, esquina inferior derecha).
+          Toast container: Toast.show()
+          
         -->
                 <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
             </div>
 
         </div>
-        <!-- /app-layout -->
 
     </div>
-    <!-- /app -->
 
 </body>
 
